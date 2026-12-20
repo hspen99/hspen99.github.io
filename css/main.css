@@ -350,11 +350,31 @@ ul.entries li + li {
   visibility: visible;
 }
 
+/* On narrow screens, anchor the box to the whole entry rather than the
+   link, so it spans the column and can never run off either edge. */
 @media (max-width: 40rem) {
+  ul.entries li {
+    position: relative;
+  }
+
+  .tip {
+    position: static;
+  }
+
   .tip-box {
-    left: auto;
+    left: 0;
     right: 0;
+    bottom: auto;
+    top: calc(100% + 0.4rem);
     transform: none;
+    width: auto;
+    max-width: none;
+  }
+
+  /* bridge now sits above the box, between it and the link */
+  .tip-box::after {
+    top: auto;
+    bottom: 100%;
   }
 }
 
